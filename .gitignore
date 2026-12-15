@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local Config & OS ###
+src/main/resources/application-local.properties
+.env
+.DS_Store
