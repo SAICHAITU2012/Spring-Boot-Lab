@@ -1,4 +1,9 @@
-# DevConnect API — Group A (Lab 01)
+# DevConnect API — Lab 01 (Group A)
+
+- **Student:** Nandavarapu Krishna Chaitanya
+- **Roll Number:** 25BCS10052
+- **Group:** Group A
+- **Starter Repository:** https://github.com/ayushsharmasst/DevConnect-2
 
 A Spring Boot REST API for **DevConnect** (Group A), enabling developers to manage profiles, showcase skills, create projects, collaborate as project members, and search both developers and projects by skills.
 

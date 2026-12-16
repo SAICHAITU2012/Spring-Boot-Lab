@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "DevConnect API - Group A (Lab 01)",
-    "description": "Postman collection for DevConnect Group A (Developer and Project modules).",
+    "name": "DevConnect API - Group A (Lab 01 - 25BCS10052)",
+    "description": "Postman collection for DevConnect Group A (Developer and Project modules) — Nandavarapu Krishna Chaitanya (25BCS10052).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -70,6 +70,20 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Meera Nair\",\n  \"email\": \"meera.a@example.com\",\n  \"phoneNumber\": \"+919876543211\",\n  \"bio\": \"Full stack developer\",\n  \"githubUrl\": \"https://github.com/meera-a\",\n  \"linkedInUrl\": \"https://linkedin.com/in/meera-a\",\n  \"yearsOfExperience\": 3.0,\n  \"skills\": [\"React\", \"TypeScript\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Duplicate Developer (409 Conflict)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/v1/developers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Duplicate User\",\n  \"email\": \"aarav.a@example.com\",\n  \"phoneNumber\": \"+919876543299\",\n  \"bio\": \"Duplicate email conflict test\",\n  \"githubUrl\": \"https://github.com/dup-user\",\n  \"linkedInUrl\": \"https://linkedin.com/in/dup-user\",\n  \"yearsOfExperience\": 2.0\n}"
             }
           }
         },
@@ -170,6 +184,20 @@
           }
         },
         {
+          "name": "Create Duplicate Project (409 Conflict)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/v1/projects",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect API\",\n  \"description\": \"Duplicate title for same owner\",\n  \"ownerId\": 1,\n  \"githubUrl\": \"https://github.com/devconnect/api-duplicate\",\n  \"techStack\": [\"Java\"]\n}"
+            }
+          }
+        },
+        {
           "name": "Get All Projects",
           "request": {
             "method": "GET",
@@ -244,6 +272,13 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/v1/projects/developers/{{memberDeveloperId}}"
+          }
+        },
+        {
+          "name": "Get Projects by Unknown Developer ID (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/developers/999999"
           }
         }
       ]
